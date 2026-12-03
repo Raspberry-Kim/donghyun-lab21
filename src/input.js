@@ -96,7 +96,7 @@
     s.charge = k.charge > 0 || !!pad.charge || this.btnCharge || !!this.ptr2;
     s.shot = k.shot > 0 || !!pad.shot || !!this.ptr;
   };
-  /* 한 걸음이 끝나면 '방금 눌림'을 지운다 */
+  /* 한 틱이 끝나면 '방금 눌림'을 지운다 */
   Input.prototype.endStep = function () {
     const s = this.s; s.shotEdge = s.bombEdge = s.pauseEdge = s.muteEdge = s.bigEdge = s.mu = s.md = s.ml = s.mr = s.ok = s.back = s.any = false; s.tap = null;
   };

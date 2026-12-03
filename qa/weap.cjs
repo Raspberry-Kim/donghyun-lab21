@@ -18,10 +18,10 @@ DS.PLANES.forEach((pl, plane) => {
     const lv = pl.id === 'hayate' ? (g.beam ? g.beam.lv : 0) : pl.id === 'p38' ? ({ 0: 0, 4: 1, 7: 2, 10: 3 })[g.shots.filter(s => s.kind === 'rk').length] : pl.id === 'shinden' ? (g.shots.filter(s => s.kind === 'gh')[0] || { lv: 0 }).lv : Math.max(0, g.shots.filter(s => s.kind === 'disc').length - 1);
     return { n, want, lv, held };
   });
-  ok(res.every(r => r.lv === r.want && r.held === 0), pl.short + ' 모아 쏘기: ' + res.map(r => r.n + '걸음→' + r.lv + '단계').join(' · '));
+  ok(res.every(r => r.lv === r.want && r.held === 0), pl.short + ' 모아 쏘기: ' + res.map(r => r.n + '틱→' + r.lv + '단계').join(' · '));
   const g = fresh(0); g.bullets.push({ x: 20, y: 20, vx: 0, vy: 0, bt: 's', r: 2.7, a: 0, t: 0 });
   step(g, 1, { bombEdge: true });
-  ok(g.pl.bombs === 4 && g.bombT > 0 && g.bullets.length === 0 && g.pl.inv >= 189, pl.short + ' 폭탄: 5→' + g.pl.bombs + ', 적탄 지움, 무적 ' + g.pl.inv + '걸음');
+  ok(g.pl.bombs === 4 && g.bombT > 0 && g.bullets.length === 0 && g.pl.inv >= 189, pl.short + ' 폭탄: 5→' + g.pl.bombs + ', 적탄 지움, 무적 ' + g.pl.inv + '틱');
   step(g, 1, { bombEdge: true }); ok(g.pl.bombs === 4, pl.short + ' 폭탄이 나가는 동안에는 다시 쓰지 않는다');
 });
 console.log(fail ? fail + ' FAILED' : 'all ok'); process.exit(fail ? 1 : 0);

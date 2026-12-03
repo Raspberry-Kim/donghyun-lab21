@@ -48,7 +48,7 @@ const VERBOSE = process.argv.includes('-v');
       for (let dx = -s.w / 2 + 1; dx < s.w / 2; dx += 2) {
         let lw = null; for (let k = -3; k <= 3; k++) { const v = low(dx + k); if (v != null && (lw == null || v > lw)) lw = v; }      // 탄의 너비(반너비 3칸) 안에서 가장 아래까지 내려온 그림
         if (lw == null) continue; cols++;
-        for (let ph = 0; ph < 4; ph++) {            // 걸음마다 8.6칸씩 가므로 출발 높이를 조금씩 달리해 본다
+        for (let ph = 0; ph < 4; ph++) {            // 틱마다 8.6칸씩 가므로 출발 높이를 조금씩 달리해 본다
           g.shots.length = 0; const sh = g.shot(e.x + dx, 318 - ph * 2.15, 0, -8.6, 0.0001, 'ps_a'); let tip = null;
           for (let k = 0; k < 80 && g.shots.length; k++) { g.updShots(); if (sh.hit) { tip = sh.y - sh.hh; break; } }
           if (tip == null) { if (g.shots.indexOf(sh) < 0 && sh.y > -10) tip = sh.y - sh.hh; }      // 되돌리지 않고 바로 지운 경우

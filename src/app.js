@@ -344,7 +344,7 @@ const DIFF_R = [0, 1, 2].map(i => [28, 84 + i * 62, 184, 50]);
 const PLANE_R = DS.PLANES.map((p, i) => [5 + i * 58, 58, 56, 104]);
 const OVER_R = [0, 1].map(i => [50, 150 + i * 30, 140, 24]);
 
-/* ---------- 한 걸음 ---------- */
+/* ---------- 한 틱 ---------- */
 function step() {
   A.t++;
   if (inp.bigEdge && A.live) $('#full').click();
@@ -465,7 +465,7 @@ function draw() {
   }
 }
 
-/* ---------- 돌리기: 1초에 60걸음 ---------- */
+/* ---------- 돌리기: 1초에 60틱 ---------- */
 let fN = 0, fT = 0;
 function frame(now) {
   requestAnimationFrame(frame);
@@ -482,7 +482,7 @@ function frame(now) {
   }
   const t1 = performance.now(); draw(); A.st.draw = A.st.draw * 0.95 + (performance.now() - t1) * 0.05;
   if (A.debug) {
-    fN++; if (now - fT > 500) { A.st.fps = fN * 1000 / (now - fT); fN = 0; fT = now; const g = A.g, el = $('#dbg'); if (el) el.textContent = A.st.fps.toFixed(0) + ' fps · 걸음 ' + A.st.step.toFixed(2) + 'ms · 그리기 ' + A.st.draw.toFixed(2) + 'ms' + (g ? ' · 적 ' + g.enemies.length + ' · 탄 ' + g.bullets.length + ' · 내 탄 ' + g.shots.length : ''); }
+    fN++; if (now - fT > 500) { A.st.fps = fN * 1000 / (now - fT); fN = 0; fT = now; const g = A.g, el = $('#dbg'); if (el) el.textContent = A.st.fps.toFixed(0) + ' fps · 틱 ' + A.st.step.toFixed(2) + 'ms · 그리기 ' + A.st.draw.toFixed(2) + 'ms' + (g ? ' · 적 ' + g.enemies.length + ' · 탄 ' + g.bullets.length + ' · 내 탄 ' + g.shots.length : ''); }
   }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { IN.clear(); if (inGame() && !A.auto && !menu) mainMenu(); } last = 0; });   /* 다른 탭을 보는 동안 멈추고, 돌아오면 멈춤 메뉴가 떠 있다 */

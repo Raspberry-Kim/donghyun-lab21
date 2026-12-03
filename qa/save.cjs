@@ -37,14 +37,14 @@ for (let plane = 0; plane < DS.PLANES.length; plane++) for (let diff = 0; diff <
     const again = JSON.stringify(g2.save());
     checks++;
     if (again !== txt) { fails++; console.log('저장본이 다르다', plane, diff, stage, seg); const A = JSON.parse(txt), B = JSON.parse(again); for (const k in A) if (JSON.stringify(A[k]) !== JSON.stringify(B[k])) { const x = JSON.stringify(A[k]), y = JSON.stringify(B[k]); let i = 0; while (x[i] === y[i]) i++; console.log('  다른 항목:', k, x.slice(Math.max(0, i - 200), i + 120), '|', y.slice(Math.max(0, i - 60), i + 120)); } continue; }
-    /* 복원본과 원본을 600걸음 나란히 돌린다 (원본은 그대로 이어 간다) */
+    /* 복원본과 원본을 600틱 나란히 돌린다 (원본은 그대로 이어 간다) */
     const a = DS.Game.load(JSON.parse(txt), {}); let ok = true;
     for (let i = 0; i < 600 && ok; i++) {
       for (const q of [a, g2]) { if (q.mode === 'next') { if (q.stage < DS.STAGES.length - 1) q.startStage(q.stage + 1); } else if (q.mode === 'over') q.cont(); }
       if (a.mode === 'next') break;
       a.update(pilot(a)); g2.update(pilot(g2));
     }
-    /* 원본 g도 같은 600걸음 */
+    /* 원본 g도 같은 600틱 */
     const g3 = g; let st = true;
     for (let i = 0; i < 600; i++) { if (g3.mode === 'next') { if (g3.stage < DS.STAGES.length - 1) g3.startStage(g3.stage + 1); else break; } else if (g3.mode === 'over') g3.cont(); if (g3.mode === 'next') break; g3.update(pilot(g3)); }
     const t1 = g3.text(), t2 = g2.text(), s1 = JSON.stringify(g3.save()), s2 = JSON.stringify(g2.save());
