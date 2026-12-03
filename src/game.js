@@ -1,8 +1,8 @@
-/* 게임 엔진 — 1초에 60걸음 고정 */
+/* 게임 엔진 — 1초에 60틱 고정 */
 (function () {
   'use strict';
   const DS = window.DS, W = DS.W, H = DS.H, PI = Math.PI, RNG = DS.RNG;
-  const CH = [30, 72, 120];          // 차지 단계에 이르는 걸음 수
+  const CH = [30, 72, 120];          // 차지 단계에 이르는 틱 수
   DS.CH = CH;
 
   const MV = {
@@ -65,7 +65,7 @@
     sp = sp * this.D.bs * this.sk;
     const b = { x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, bt: bt || 's', r: bt === 'l' ? 4.2 : bt === 'n' ? 2.2 : 2.7, a: a, t: 0 };
     if (o && o.reaim) { b.reaim = o.reaim; b.sp2 = o.sp2 * this.D.bs * this.sk; }
-    if (o && o.w) { b.w = o.w; b.wt = o.wt || 60; }      // 휘는 탄: wt걸음 동안 걸음마다 w만큼 방향을 튼다
+    if (o && o.w) { b.w = o.w; b.wt = o.wt || 60; }      // 휘는 탄: wt틱 동안 틱마다 w만큼 방향을 튼다
     this.bullets.push(b);
   };
 
@@ -110,7 +110,7 @@
     return e;
   };
 
-  /* ── 한 걸음 ── */
+  /* ── 한 틱 ── */
   G.update = function (inp) {
     this.t++; this.modeT++; this.totalT++;
     const p = this.pl;
@@ -185,7 +185,7 @@
     if (inp.ax || inp.ay) { dx = inp.ax; dy = inp.ay; }
     else if (dx && dy) { dx *= 0.7071; dy *= 0.7071; }
     let mx = dx * pln.speed, my = dy * pln.speed;
-    if (inp.tdx || inp.tdy) {         // 손가락으로 끈 만큼 따라간다 (남은 거리는 다음 걸음에)
+    if (inp.tdx || inp.tdy) {         // 손가락으로 끈 만큼 따라간다 (남은 거리는 다음 틱에)
       const c = 9, ax = Math.max(-c, Math.min(c, inp.tdx)), ay = Math.max(-c, Math.min(c, inp.tdy));
       mx += ax; my += ay; inp.tdx -= ax; inp.tdy -= ay;
     }
@@ -334,7 +334,7 @@
     const S = this.shots, E = this.enemies, p = this.pl;
     for (let i = S.length - 1; i >= 0; i--) {
       const s = S[i];
-      if (s.hit) { S.splice(i, 1); continue; }      // 맞은 자리에서 한 걸음 보인 탄을 지운다
+      if (s.hit) { S.splice(i, 1); continue; }      // 맞은 자리에서 한 틱 보인 탄을 지운다
       s.t++;
       if (s.kind === 'disc') {
         if (s.t < s.life) { s.ang += 0.13; s.rad = Math.min(50, s.rad + 0.55); s.x = p.x + Math.cos(s.ang) * s.rad; s.y = p.y + Math.sin(s.ang) * s.rad; }
@@ -345,14 +345,14 @@
         if (s.y < -20) S.splice(i, 1);
         continue;
       }
-      if (s.kind === 'gh') {      // 밑그림 돌진: 뚫고 지나가며 두 걸음마다 긋는다
+      if (s.kind === 'gh') {      // 밑그림 돌진: 뚫고 지나가며 두 틱마다 긋는다
         s.vy = Math.max(-3.4, s.vy * 1.09); s.y += s.vy;
         if (s.lv >= 2) for (let k = this.bullets.length - 1; k >= 0; k--) { const q = this.bullets[k]; if (Math.abs(q.x - s.x) < s.hw && Math.abs(q.y - s.y) < s.hh) { this.fx.push({ k: 'hit', x: q.x, y: q.y, t: 0, n: 2, rate: 4 }); this.bullets.splice(k, 1); } }
         if ((s.t & 1) === 0) for (let j = 0; j < E.length; j++) { const e = E[j]; if (!e.dead && e.y > -20 && this.hitBox(e, s.x - s.hw, s.y - s.hh, s.x + s.hw, s.y + s.hh)) this.hurt(e, s.dmg, e.x + (this.rng() - 0.5) * 10, Math.max(s.y - s.hh, Math.min(s.y + s.hh, e.y + 6))); }
         if (s.y < -s.hh - 20) S.splice(i, 1);
         continue;
       }
-      if (s.kind === 'st' && s.stuck) {      // 붙은 탄: 적을 따라다니며 여섯 걸음마다 피해를 준다
+      if (s.kind === 'st' && s.stuck) {      // 붙은 탄: 적을 따라다니며 여섯 틱마다 피해를 준다
         const e = s.tg;
         if (!e || e.dead || e.dying || --s.stuck <= 0) { this.fx.push({ k: 'hit', x: s.x, y: s.y, t: 0, n: 2, rate: 4 }); S.splice(i, 1); continue; }
         s.x = e.x + s.ox; s.y = e.y + s.oy;
@@ -376,7 +376,7 @@
         if (e.dead || e.y < -30) continue;
         const b = this.hitBoxAt(e, s.x - s.hw, s.y - s.hh, s.x + s.hw, s.y + s.hh);
         if (b) {
-          // 위로 가던 탄이 상자 아랫변을 넘었으면 닿은 자리로 되돌려 한 걸음 더 그린다 (닿기 전에 사라져 보이지 않게)
+          // 위로 가던 탄이 상자 아랫변을 넘었으면 닿은 자리로 되돌려 한 틱 더 그린다 (닿기 전에 사라져 보이지 않게)
           const edge = e.y + b[1] + b[3] + s.hh; let touch = false;
           if (s.kind !== 'rk' && s.vy < -1 && s.y < edge && s.y - s.vy >= edge - 1) { const k = (edge - s.y) / -s.vy; s.x -= s.vx * k; s.y = edge; touch = true; }
           this.hurt(e, s.dmg, s.x, touch ? s.y - s.hh : s.y - 4);
