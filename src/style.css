@@ -499,6 +499,7 @@ html{touch-action:manipulation}.stage-full,.board-stage,.touchpad,.dpad,.pad-key
 .document .eq.big math{font-size:1.28em}
 .document .eq .eq-run{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 0;min-width:0;max-width:100%}
 .document p math,.document td math{font-family:"STIX Two Math","Latin Modern Math","Cambria Math",math;font-size:1.06em;color:var(--ink)}
+.document p math mtext{font-family:var(--body)}
 .math-table-wrap{overflow-x:auto;max-width:100%;margin:12px 0}
 .math-table{width:100%;border-collapse:collapse;font-size:var(--text-sm,14px)}
 .math-table th,.math-table td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:keep-all}
