@@ -587,7 +587,7 @@
     });
     o.shots = this.shots.map(s => s.tg ? Object.assign({}, s, { tg: s.tg.dead || !s.tg.id ? -1 : s.tg.id }) : s);      // 이미 사라진 표적은 -1
     o.decals = this.decals.map(d => d.par ? Object.assign({}, d, { par: d.par.id }) : d);
-    o.timers = this.timers.map(q => ({ n: q.n, op: q.op, o: q.o ? q.o.id : 0 }));
+    o.timers = this.timers.filter(q => !(q.o && q.o.dead)).map(q => ({ n: q.n, op: q.op, o: q.o ? q.o.id : 0 }));      // 쓰러진 적이 남긴 예약은 다음 틱에 버려지므로 담지 않는다
     o.boss = this.boss ? this.boss.id : 0;
     return JSON.parse(JSON.stringify(o));
   };

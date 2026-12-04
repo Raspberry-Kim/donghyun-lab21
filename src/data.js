@@ -81,7 +81,7 @@
       phases: [
         { until: 0.6, acts: [{ every: 180, at: 140, fn: (e, g) => P.fan(g, e.x, e.y + 8, D90, 7, 1.5, 1.5, 's') }] },
         { until: 0.28, acts: [{ every: 130, at: 40, fn: (e, g) => P.ring(g, e.x, e.y + 8, 16, 1.3, 'l', g.rng() * 6) }, { every: 210, at: 120, fn: (e, g) => { P.burst(g, e, -20, 60, 3, 10, 1, 0, 2.1, 'n'); P.burst(g, e, 20, 60, 3, 10, 1, 0, 2.1, 'n'); } }] },
-        { until: 0, acts: [{ every: 100, at: 30, fn: (e, g) => P.ring(g, e.x, e.y + 8, 14, 1.5, 's', (e.k = (e.k || 0) + 0.2)) }, { every: 150, at: 80, fn: (e, g) => P.burst(g, e, 0, 150, 3, 12, 3, 0.5, 2.0, 's') }] }
+        { until: 0, acts: [{ every: 100, at: 30, fn: (e, g) => P.ring(g, e.x, e.y + 8, 14, 1.5, 's', (e.k = (e.k || 0) + 0.2)) }, { every: 150, at: 80, fn: (e, g) => P.burst(g, e, 0, 116, 3, 12, 3, 0.5, 2.0, 's') }] }
       ] },
     s2mid: { name: '장갑 열차', spr: 'b_train', hp: 480, sc: 9000, ground: true, ty: 96, sway: [0, 0.012, 44], x: 120, leave: 'down', timeout: 1900,
       boxes: [[0, -22, 13, 56], [0, 58, 11, 22], [0, 81, 8, 2]],      // 화차 셋 · 기관차 · 기관차 앞
@@ -192,7 +192,7 @@
         { until: 0.2, open: true, acts: [{ every: 190, at: 40, fn: (e, g) => P.rain(g, 8, 1.5, 's') },
           { every: 105, at: 70, fn: (e, g) => P.burst(g, e, 0, 80, 3, 9, 3, 0.44, 2.2, 'n') },
           { every: 165, at: 120, fn: (e, g) => { P.fan(g, e.x - 98, e.y + 74, D90 - 0.45, 7, 1.5, 1.6, 's'); P.fan(g, e.x + 98, e.y + 74, D90 + 0.45, 7, 1.5, 1.6, 's'); } },
-          { every: 320, at: 200, fn: (e, g) => [-1, 1].forEach(s => g.later(0, ['spawn', 'mine', s * 50, 90, { mv: 'sine', vy: 0.75, p: { a: 14, f: 0.035 } }], e)) }] },
+          { every: 320, at: 200, fn: (e, g) => [-1, 1].forEach(s => g.later(0, ['spawn', 'mine', s * 36, 34, { mv: 'sine', vy: 0.75, p: { a: 14, f: 0.035 } }], e)) }] },
         { until: 0, open: true, acts: [{ every: 105, at: 30, fn: (e, g) => { e.fl = -(e.fl || 1); P.ring(g, e.x, e.y, 18, 1.45, 'l', (e.k = (e.k || 0) + 0.17), { w: 0.013 * e.fl, wt: 100 }); } },
           { every: 85, at: 60, fn: (e, g) => P.burst(g, e, 0, 80, 3, 8, 3, 0.5, 2.3, 'n') },
           { every: 230, at: 150, fn: (e, g) => P.rain(g, 8, 1.6, 's') },
